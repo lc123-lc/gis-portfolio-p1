@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人GIS作品集 (P1) - WebGIS二维开发</title>
+
+    <!-- Leaflet 1.9.4 CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- MapLibre GL JS 4.7+ CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+          crossorigin=""/>
+
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ==================== 侧边栏 ==================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🌐 GIS作品集</h1>
+                <div class="subtitle">WebGIS 二维开发 · P1</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- 总览 -->
+                <div class="nav-section">
+                    <div class="nav-section-title">📋 作品集总览</div>
+                    <div class="nav-item active" data-section="overview">
+                        <span class="icon">🏠</span>
+                        <span>首页总览</span>
+                    </div>
+                </div>
+
+                <!-- Leaflet 模块 (实验要求1) -->
+                <div class="nav-section">
+                    <div class="nav-section-title">🍃 Leaflet (实验要求1)</div>
+                    <div class="nav-item" data-section="leaflet-basemaps">
+                        <span class="icon">🗺️</span>
+                        <span>地图与标注交互</span>
+                    </div>
+                </div>
+
+                <!-- 专题地图 (实验要求2) -->
+                <div class="nav-section">
+                    <div class="nav-section-title">📊 GeoJSON专题图 (实验要求2)</div>
+                    <div class="nav-item" data-section="leaflet-choropleth">
+                        <span class="icon">🎨</span>
+                        <span>分级设色图</span>
+                    </div>
+                    <div class="nav-item" data-section="leaflet-proportional">
+                        <span class="icon">⭕</span>
+                        <span>比例符号图</span>
+                    </div>
+                </div>
+
+                <!-- MapLibre 模块 (实验要求3) -->
+                <div class="nav-section">
+                    <div class="nav-section-title">🗺️ MapLibre GL (实验要求3)</div>
+                    <div class="nav-item" data-section="maplibre-basemap">
+                        <span class="icon">🧩</span>
+                        <span>矢量瓦片可视化</span>
+                    </div>
+                    <div class="nav-item" data-section="maplibre-clustering">
+                        <span class="icon">🔵</span>
+                        <span>点聚合可视化</span>
+                    </div>
+                    <div class="nav-item" data-section="maplibre-3d">
+                        <span class="icon">🏢</span>
+                        <span>3D建筑拉伸</span>
+                    </div>
+                </div>
+
+                <!-- 加分项 -->
+                <div class="nav-section">
+                    <div class="nav-section-title">⭐ 加分项 (实验要求5)</div>
+                    <div class="nav-item" data-section="bivariate">
+                        <span class="icon">🔲</span>
+                        <span>双变量地图</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                Leaflet 1.9.4 + MapLibre GL JS 4.7+<br>
+                重庆市GIS数据可视化
+            </div>
+        </aside>
+
+        <!-- ==================== 主内容区 ==================== -->
+        <main class="main-content">
+
+            <!-- 顶部工具栏 -->
+            <header class="toolbar">
+                <span class="toolbar-title" id="toolbar-title">个人GIS作品集</span>
+                <span style="font-size:11px;color:#999;" id="toolbar-subtitle">Leaflet 1.9.4 + MapLibre GL JS 4.7+</span>
+                <div class="toolbar-actions" id="toolbar-actions">
+                    <span style="font-size:12px;color:#666;">
+                        🗺️ 重庆市GIS数据可视化 | 7大功能模块 | 30+POI标注 | 10个行政区 | 16栋建筑3D
+                    </span>
+                </div>
+            </header>
+
+            <!-- 地图面板区域 -->
+            <div class="map-panel">
+
+                <!-- ===== 首页总览面板 ===== -->
+                <div id="panel-overview" class="info-panel visible" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:700px;width:90%;max-height:80vh;">
+                    <div class="info-panel-header" style="background:linear-gradient(135deg,#2c7be5,#6366f1);border-radius:8px 8px 0 0;">
+                        📋 个人GIS作品集 — 功能总览
+                    </div>
+                    <div class="info-panel-body" style="font-size:13px;line-height:1.8;">
+                        <h3 style="color:#2c7be5;margin-bottom:8px;">🎓 实验三：WebGIS二维开发与个人GIS作品集（P1）</h3>
+                        <p style="color:#666;margin-bottom:12px;">重庆市GIS数据综合可视化平台，集成Leaflet与MapLibre GL JS两大WebGIS框架</p>
+
+                        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                            <tr style="background:#f0f5ff;">
+                                <th style="padding:8px;text-align:left;border:1px solid #e5e7eb;width:10%;">编号</th>
+                                <th style="padding:8px;text-align:left;border:1px solid #e5e7eb;width:30%;">实验要求</th>
+                                <th style="padding:8px;text-align:left;border:1px solid #e5e7eb;width:20%;">技术栈</th>
+                                <th style="padding:8px;text-align:left;border:1px solid #e5e7eb;width:15%;">分值</th>
+                                <th style="padding:8px;text-align:left;border:1px solid #e5e7eb;width:25%;">代码文件</th>
+                            </tr>
+                            <tr>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">(1)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">Leaflet地图与标注交互</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">Leaflet 1.9.4</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;color:#e53e3e;font-weight:600;">15分</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;font-size:10px;">leaflet-basemaps.js<br>leaflet-markers.js<br>leaflet-bookmarks-measure.js</td>
+                            </tr>
+                            <tr style="background:#fafafa;">
+                                <td style="padding:6px;border:1px solid #e5e7eb;">(2)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">GeoJSON专题地图</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">L.geoJSON</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;color:#e53e3e;font-weight:600;">30分</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;font-size:10px;">choropleth.js<br>proportional-symbols.js</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">(3)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">MapLibre矢量瓦片可视化</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">MapLibre GL JS 4.7+</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;color:#e53e3e;font-weight:600;">25分</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;font-size:10px;">maplibre-basemap.js<br>maplibre-styles.js<br>maplibre-clustering.js</td>
+                            </tr>
+                            <tr style="background:#fafafa;">
+                                <td style="padding:6px;border:1px solid #e5e7eb;">(4)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">二维综合作品集(P1)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">综合集成</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;color:#e53e3e;font-weight:600;">15分</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;font-size:10px;">main.js<br>index.html</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">(5)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">部署上线与拓展(加分)</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;">GitHub Pages</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;color:#10b981;font-weight:600;">+15分</td>
+                                <td style="padding:6px;border:1px solid #e5e7eb;font-size:10px;">main.js(双变量地图)</td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top:16px;padding:12px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0;">
+                            <b style="color:#16a34a;">📦 数据内容：</b>
+                            <span style="font-size:12px;">
+                                10个行政区（districts.geojson） |
+                                30个POI兴趣点（pois.geojson） |
+                                16栋建筑轮廓（buildings.geojson） |
+                                8个地图书签 | 7种POI分类 | 5套配色方案
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaflet地图容器：底图与标注 -->
+                <div id="map-leaflet-basemaps" class="map-container"></div>
+
+                <!-- Leaflet地图容器：分级设色 -->
+                <div id="map-leaflet-choropleth" class="map-container">
+                    <div id="choropleth-info-panel" class="info-panel" style="top:12px;right:12px;">
+                        <div class="info-panel-header">
+                            📊 区域详情
+                            <button class="close-btn" onclick="this.parentElement.parentElement.classList.remove('visible')">&times;</button>
+                        </div>
+                        <div class="info-panel-body" id="choropleth-info">
+                            悬停行政区查看数据
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaflet地图容器：比例符号 -->
+                <div id="map-leaflet-proportional" class="map-container">
+                    <div id="proportional-info-panel" class="info-panel" style="top:12px;right:12px;">
+                        <div class="info-panel-header">
+                            ⭕ 区域详情
+                            <button class="close-btn" onclick="this.parentElement.parentElement.classList.remove('visible')">&times;</button>
+                        </div>
+                        <div class="info-panel-body" id="proportional-info">
+                            悬停符号查看数据
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MapLibre地图容器（3个section共用） -->
+                <div id="map-maplibre" class="map-container">
+                    <div class="coord-display" id="maplibre-coord" style="bottom:8px;left:8px;">经度: --&emsp;纬度: --</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== 脚本库 ==================== -->
+    <!-- Leaflet 1.9.4 -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- MapLibre GL JS 4.7+ -->
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+
+    <!-- ==================== 项目模块脚本 ==================== -->
+    <!-- 全局配置 -->
+    <script src="js/config.js?v=4"></script>
+
+    <!-- Leaflet模块 (实验要求1) -->
+    <script src="js/leaflet-basemaps.js?v=4"></script>
+    <script src="js/leaflet-markers.js?v=4"></script>
+    <script src="js/leaflet-bookmarks-measure.js?v=4"></script>
+
+    <!-- GeoJSON专题图模块 (实验要求2) -->
+    <script src="js/choropleth.js?v=4"></script>
+    <script src="js/proportional-symbols.js?v=4"></script>
+
+    <!-- MapLibre模块 (实验要求3) -->
+    <script src="js/maplibre-basemap.js?v=4"></script>
+    <script src="js/maplibre-styles.js?v=4"></script>
+    <script src="js/maplibre-clustering.js?v=4"></script>
+
+    <!-- 主控制器 (实验要求4) -->
+    <script src="js/main.js?v=4"></script>
+</body>
+</html>

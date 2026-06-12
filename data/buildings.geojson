@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","properties":{"name":"来福士广场","height":354,"floors":73,"use":"商业/办公"},"geometry":{"type":"Polygon","coordinates":[[[106.580,29.564],[106.588,29.564],[106.588,29.569],[106.580,29.569],[106.580,29.564]]]}},
+    {"type":"Feature","properties":{"name":"重庆环球金融中心","height":339,"floors":72,"use":"办公/酒店"},"geometry":{"type":"Polygon","coordinates":[[[106.572,29.557],[106.579,29.557],[106.579,29.562],[106.572,29.562],[106.572,29.557]]]}},
+    {"type":"Feature","properties":{"name":"海航保利国际","height":286,"floors":61,"use":"办公"},"geometry":{"type":"Polygon","coordinates":[[[106.568,29.556],[106.574,29.556],[106.574,29.560],[106.568,29.560],[106.568,29.556]]]}},
+    {"type":"Feature","properties":{"name":"英利国际金融中心","height":288,"floors":56,"use":"办公"},"geometry":{"type":"Polygon","coordinates":[[[106.566,29.555],[106.572,29.555],[106.572,29.559],[106.566,29.559],[106.566,29.555]]]}},
+    {"type":"Feature","properties":{"name":"重庆国金中心","height":301,"floors":64,"use":"办公/酒店"},"geometry":{"type":"Polygon","coordinates":[[[106.570,29.571],[106.578,29.571],[106.578,29.577],[106.570,29.577],[106.570,29.571]]]}},
+    {"type":"Feature","properties":{"name":"解放碑CBD大厦","height":200,"floors":45,"use":"办公"},"geometry":{"type":"Polygon","coordinates":[[[106.571,29.558],[106.578,29.558],[106.578,29.563],[106.571,29.563],[106.571,29.558]]]}},
+    {"type":"Feature","properties":{"name":"重庆天地高层","height":180,"floors":42,"use":"住宅"},"geometry":{"type":"Polygon","coordinates":[[[106.535,29.548],[106.543,29.548],[106.543,29.553],[106.535,29.553],[106.535,29.548]]]}},
+    {"type":"Feature","properties":{"name":"龙湖时代天街","height":150,"floors":35,"use":"商业/办公"},"geometry":{"type":"Polygon","coordinates":[[[106.509,29.535],[106.517,29.535],[106.517,29.540],[106.509,29.540],[106.509,29.535]]]}},
+    {"type":"Feature","properties":{"name":"重庆北站综合楼","height":120,"floors":28,"use":"交通/办公"},"geometry":{"type":"Polygon","coordinates":[[[106.545,29.612],[106.553,29.612],[106.553,29.618],[106.545,29.618],[106.545,29.612]]]}},
+    {"type":"Feature","properties":{"name":"观音桥未来国际","height":220,"floors":50,"use":"办公"},"geometry":{"type":"Polygon","coordinates":[[[106.530,29.572],[106.538,29.572],[106.538,29.578],[106.530,29.578],[106.530,29.572]]]}},
+    {"type":"Feature","properties":{"name":"南坪万达广场","height":160,"floors":38,"use":"商业/办公"},"geometry":{"type":"Polygon","coordinates":[[[106.563,29.523],[106.571,29.523],[106.571,29.528],[106.563,29.528],[106.563,29.523]]]}},
+    {"type":"Feature","properties":{"name":"大学城熙街","height":80,"floors":20,"use":"商业/住宅"},"geometry":{"type":"Polygon","coordinates":[[[106.300,29.602],[106.308,29.602],[106.308,29.609],[106.300,29.609],[106.300,29.602]]]}},
+    {"type":"Feature","properties":{"name":"江北嘴金融城","height":250,"floors":55,"use":"办公"},"geometry":{"type":"Polygon","coordinates":[[[106.568,29.573],[106.576,29.573],[106.576,29.579],[106.568,29.579],[106.568,29.573]]]}},
+    {"type":"Feature","properties":{"name":"重庆图书馆","height":45,"floors":10,"use":"文化"},"geometry":{"type":"Polygon","coordinates":[[[106.448,29.532],[106.456,29.532],[106.456,29.538],[106.448,29.538],[106.448,29.532]]]}},
+    {"type":"Feature","properties":{"name":"重庆科技馆","height":60,"floors":12,"use":"文化"},"geometry":{"type":"Polygon","coordinates":[[[106.572,29.569],[106.580,29.569],[106.580,29.574],[106.572,29.574],[106.572,29.569]]]}},
+    {"type":"Feature","properties":{"name":"重庆大剧院","height":90,"floors":18,"use":"文化"},"geometry":{"type":"Polygon","coordinates":[[[106.576,29.569],[106.584,29.569],[106.584,29.575],[106.576,29.575],[106.576,29.569]]]}}
+  ]
+}
